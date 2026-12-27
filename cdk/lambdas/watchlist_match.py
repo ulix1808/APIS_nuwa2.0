@@ -45,6 +45,7 @@ MATCHED_BY_LABELS = {
     "rfc": "RFC",
     "curp": "CURP",
     "rfc_curp": "RFC y CURP coinciden en fecha e iniciales",
+    "id_review": "nombre, con RFC o CURP por revisar",
     "name": "nombre",
     "name_partial": "nombre (la lista agrega palabras al final)",
     "name_fuzzy": "nombre con una letra de diferencia",
@@ -358,6 +359,7 @@ def match_details(nm: NewMatch) -> dict[str, Any]:
         "matchedByLabel": MATCHED_BY_LABELS.get(m.matched_by, m.matched_by.upper()),
         "matchedName": m.matched_name,
         "severity": m.severity,
+        "identifierNote": m.note,
         **m.record.info,
     }
 
@@ -402,7 +404,8 @@ def alert_description(items: list[dict[str, Any]]) -> str:
         subject = f"{i['subjectRoleLabel']} {i['subjectName']}" if i.get("subjectRole") else i["subjectName"]
         when = f", designada el {format_date_es(i['designatedOn'])}" if i.get("designatedOn") else ""
         review = " Se propone revisar." if i["severity"] == "medium" else ""
-        lines.append(f"{subject} → {list_label(i)}: {i['recordName']} (por {i['matchedByLabel']}{when}).{review}")
+        note = f" {i['identifierNote']}" if i.get("identifierNote") else ""
+        lines.append(f"{subject} → {list_label(i)}: {i['recordName']} (por {i['matchedByLabel']}{when}).{review}{note}")
     return "\n".join(lines)[:4000]
 
 

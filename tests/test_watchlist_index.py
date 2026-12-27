@@ -58,14 +58,20 @@ def test_company_by_alias_of_the_list():
 def test_company_rfc_decides():
     # Same RFC, whatever the name.
     assert _match("DIBC Comercial", "organization", rfc="DIB771110HQ1") == [("7156", "rfc", "high")]
-    # Same name, other RFC: homonym.
-    assert _match("Distribuidora Imperial de Baja California", "organization", rfc="XYZ990101AB1") == []
+    # Same name, another complete and valid RFC: homonym.
+    assert _match("Distribuidora Imperial de Baja California", "organization", rfc="XYZ990101ABA") == []
+    # Same name, an RFC whose check digit is wrong: to review, not a silent discard (rule of 21 dic 2026).
+    assert _match("Distribuidora Imperial de Baja California", "organization", rfc="XYZ990101AB1") == [("7156", "id_review", "medium")]
 
 
 def test_person_needs_an_id():
     assert _match("Liliana Cisneros Tapia", "individual") == []
     assert _match("Liliana Cisneros Tapia", "individual", curp="CITL801109MMNSPL07") == [("58021", "curp", "high")]
-    assert _match("Liliana Cisneros Tapia", "individual", curp="CITL801109MMNSPL99") == []
+    # Another valid CURP: another person.
+    assert _match("Liliana Cisneros Tapia", "individual", curp="CITL801110MMNSPL08") == []
+    # Same CURP except the last two characters: to review (21 dic 2026).
+    assert _match("Liliana Cisneros Tapia", "individual", curp="CITL801109MMNSPL99") == [("58021", "id_review", "medium")]
+    assert _match("Ana Gómez", "individual", curp="CITL801109MMNSPL99") == [], "to review needs the name too"
     # RFC whose first 10 characters are the CURP's, plus the full name: probable.
     assert _match("Liliana Cisneros Tapia", "individual", rfc="CITL801109AB1") == [("58021", "rfc_curp", "medium")]
     assert _match("Liliana Cisneros", "individual", rfc="CITL801109AB1") == [("58021", "rfc_curp", "medium")]
@@ -103,3 +109,20 @@ def test_weak_aliases_are_not_used():
 def test_vessels_are_not_matched():
     assert all(r.party_type in ("individual", "organization", "other") for r in IDX.records)
     assert _match("Mar Azul", "organization") == []
+
+
+def test_identifier_note_for_the_analyst():
+    """The note gives context and never decides (27 dic 2026)."""
+    subject = wi.Subject("entity", "Liliana Cisneros Tapia", "individual", wi.subject_ids(None, "CITL801109MMNSPL99"))
+    m = IDX.match(subject)[0]
+    assert m.note.startswith("Por revisar: la CURP coincide salvo los últimos caracteres.")
+    assert "La lista trae CURP CITL801109MMNSPL07: nacimiento 1980-11-09, mujer, Michoacán" in m.note
+    rec = next(r for r in IDX.records if r.ref == "58021")
+    rec_with_dob = wi.ListRecord(rec.ref, rec.list_code, rec.party_type, rec.name, rec.names, rec.ids,
+                                 info={**rec.info, "birthDates": ["1975-01-01/1975-12-31"]})
+    verdict = wi.compare_ids(subject.ids, rec_with_dob.ids)
+    note = wi.identifier_note(subject, rec_with_dob, verdict)
+    assert "La lista indica nacimiento 1975-01-01/1975-12-31; el identificador de la entidad indica 1980-11-09" in note
+    assert wi._in_birth_dates("1980-11-09", ["1980-11-09"]) is True
+    assert wi._in_birth_dates("1980-11-09", []) is None
+

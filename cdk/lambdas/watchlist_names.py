@@ -24,6 +24,9 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Iterable
 
+import nuwa_ids
+from identifier_rule import IdCheck, compare_subject_identifier
+
 # Trailing legal forms, longest first ("Control" keeps its "co": only whole trailing words).
 _LEGAL_SUFFIXES = (
     "s p r de r l de c v",
@@ -342,14 +345,26 @@ def same_rfc(a: str, b: str) -> bool:
 
 @dataclass
 class IdSet:
-    """IDs of one subject or one list record, normalized. other: {(type, value)}."""
+    """IDs of one subject or one list record, normalized. other: {(type, value)}.
+
+    codes: (type, value) → nuwa-ids catalog code of the subject's 'Otro identificador' (e.g. CO_CC).
+    countries: (type, value) → country of a list record's document, as the list writes it (e.g. 'Colombia').
+    """
 
     rfc: set[str] = field(default_factory=set)
     curp: set[str] = field(default_factory=set)
     other: set[tuple[str, str]] = field(default_factory=set)
+    codes: dict[tuple[str, str], str] = field(default_factory=dict)
+    countries: dict[tuple[str, str], str] = field(default_factory=dict)
 
     @classmethod
-    def build(cls, rfc: Iterable[str] = (), curp: Iterable[str] = (), other: Iterable[tuple[str, str]] = ()) -> "IdSet":
+    def build(
+        cls,
+        rfc: Iterable[str] = (),
+        curp: Iterable[str] = (),
+        other: Iterable[tuple] = (),
+    ) -> "IdSet":
+        """other: (type, value) or (type, value, {"code": ..} | {"country": ..})."""
         out = cls()
         for v in rfc:
             n = normalize_id(v)
@@ -359,7 +374,9 @@ class IdSet:
             n = normalize_id(v)
             if n:
                 out.curp.add(n)
-        for t, v in other:
+        for item in other:
+            t, v = item[0], item[1]
+            meta = item[2] if len(item) > 2 and isinstance(item[2], dict) else {}
             n = normalize_id(v)
             if not n:
                 continue
@@ -370,6 +387,10 @@ class IdSet:
                 out.curp.add(n)
             else:
                 out.other.add((t, n))
+                if meta.get("code"):
+                    out.codes[(t, n)] = str(meta["code"])
+                if meta.get("country"):
+                    out.countries[(t, n)] = str(meta["country"])
         return out
 
     def empty(self) -> bool:
@@ -378,11 +399,57 @@ class IdSet:
 
 @dataclass
 class IdVerdict:
-    """confirmed_by: 'rfc' | 'curp' | '<type>' when an ID proves it; conflict when IDs of one kind differ."""
+    """confirmed_by: 'rfc' | 'curp' | '<type>' when an ID proves it; conflict when an ID proves another person.
+
+    review: RFC/CURP check that does not rule out (homoclave, check digit, RFC vs CURP): the match stays, to review.
+    """
 
     confirmed_by: str | None = None
     conflict: bool = False
     weak_rfc_curp: bool = False  # RFC base = CURP prefix: only proof together with the name
+    review: IdCheck | None = None
+
+
+# Names the lists use for the countries of the nuwa-ids catalog (OFAC writes the issuing country in English).
+_COUNTRY_NAMES = {
+    "US": ("united states", "usa", "estados unidos"), "CA": ("canada",), "GT": ("guatemala",), "SV": ("el salvador",),
+    "HN": ("honduras",), "NI": ("nicaragua",), "CR": ("costa rica",), "PA": ("panama",),
+    "DO": ("dominican republic", "republica dominicana"), "CO": ("colombia",), "VE": ("venezuela",), "EC": ("ecuador",),
+    "PE": ("peru",), "BO": ("bolivia",), "CL": ("chile",), "AR": ("argentina",), "UY": ("uruguay",), "PY": ("paraguay",),
+    "BR": ("brazil", "brasil"), "ES": ("spain", "espana"), "GB": ("united kingdom", "uk", "reino unido"),
+    "DE": ("germany", "alemania"), "FR": ("france", "francia"), "CN": ("china",), "IN": ("india",),
+    "JP": ("japan", "japon"), "KR": ("korea, south", "south korea", "republic of korea", "corea del sur"),
+    "AU": ("australia",), "NZ": ("new zealand", "nueva zelanda"), "MX": ("mexico",),
+}
+
+
+def _plain(text: str) -> str:
+    nfd = unicodedata.normalize("NFD", text or "")
+    return "".join(c for c in nfd if unicodedata.category(c) != "Mn").strip().lower()
+
+
+def _other_id_rules_out(code: str | None, record_country: str | None, record_value: str) -> bool:
+    """Same document type, other number: it rules out only when nothing says the documents are of different kinds.
+
+    With the catalog code of the subject's ID: a document of another country, or a number that is not valid for that
+    identifier, does not rule out (a Colombian cédula against a Venezuelan one are different documents).
+    """
+    if not code:
+        return True
+    d = nuwa_ids.get_definition(code)
+    if d is None:
+        return True
+    if record_country:
+        names = _COUNTRY_NAMES.get(d.country, ())
+        if names and _plain(record_country) not in names:
+            return False
+    try:
+        return bool(nuwa_ids.validate_id(code, record_value)["validation"]["ok"])
+    except Exception:  # noqa: BLE001
+        return False
+
+
+_REVIEW_ORDER = {"homoclave": 0, "check_digit": 1, "rfc_vs_curp": 2}
 
 
 def compare_ids(subject: IdSet, record: IdSet) -> IdVerdict:
@@ -402,25 +469,30 @@ def compare_ids(subject: IdSet, record: IdSet) -> IdVerdict:
             return IdVerdict(confirmed_by="id")
 
     verdict = IdVerdict()
-    if subject.rfc and record.rfc:
-        verdict.conflict = True
-    if subject.curp and record.curp:
-        verdict.conflict = True
+    # RFC and CURP: the rule of 21 dic 2026 (identifier_rule, same as the BFF reports). Only another complete and
+    # valid RFC or CURP rules out; homoclave, check digit and RFC vs CURP stay to review.
+    reviews: list[IdCheck] = []
+    for a in subject.rfc | subject.curp:
+        for b in record.rfc | record.curp:
+            check = compare_subject_identifier(a, b)
+            if check.outcome == "other":
+                verdict.conflict = True
+            elif check.outcome == "review":
+                reviews.append(check)
+            elif check.outcome == "none" and (a in subject.rfc) != (b in record.rfc):
+                # RFC vs CURP with the same first 10 characters: a hint, proof only together with the name.
+                if len(rfc_base(a if a in subject.rfc else b)) == 10 and a[:10] == b[:10]:
+                    verdict.weak_rfc_curp = True
+    if reviews and not verdict.conflict:
+        verdict.review = sorted(reviews, key=lambda c: _REVIEW_ORDER.get(c.reason or "", 9))[0]
     # Same document type, different number (two passports of different people, two cédulas…).
-    subject_types = {t for t, _ in subject.other if t != "other"}
-    record_types = {t for t, _ in record.other}
-    if subject_types & record_types:
-        verdict.conflict = True
-    def person_rfc_bases(values: set[str]) -> set[str]:
-        return {b for b in (rfc_base(r) for r in values) if len(b) == 10}
-
-    for curps, rfcs in ((subject.curp, record.rfc), (record.curp, subject.rfc)):
-        bases = person_rfc_bases(rfcs)
-        if not curps or not bases:
+    for t, v in subject.other:
+        if t == "other":
             continue
-        if {c[:10] for c in curps} & bases:
-            verdict.weak_rfc_curp = True
-        else:
-            # A person's CURP and RFC always share birth date and initials: different → different people.
-            verdict.conflict = True
+        for t2, v2 in record.other:
+            if t2 == t and v2 != v and _other_id_rules_out(subject.codes.get((t, v)), record.countries.get((t2, v2)), v2):
+                verdict.conflict = True
+    if verdict.conflict:
+        verdict.review = None
+        verdict.weak_rfc_curp = False
     return verdict
