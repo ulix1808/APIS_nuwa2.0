@@ -73,13 +73,18 @@ def test_rfc_with_and_without_homoclave():
 def test_ids_confirm_or_rule_out():
     record = wn.IdSet.build(other=[("curp", "CITL801109MMNSPL07"), ("passport", "G123")])
     assert wn.compare_ids(wn.IdSet.build(curp=["citl801109mmnspl07"]), record).confirmed_by == "curp"
-    other_curp = wn.compare_ids(wn.IdSet.build(curp=["CITL801109MMNSPL08"]), record)
+    # Another complete and valid CURP rules out (rule of 21 dic 2026).
+    other_curp = wn.compare_ids(wn.IdSet.build(curp=["CITL801110MMNSPL08"]), record)
     assert other_curp.confirmed_by is None and other_curp.conflict
+    # Only the last two characters differ: to review, not ruled out (before 27 dic it was a silent discard).
+    homoclave = wn.compare_ids(wn.IdSet.build(curp=["CITL801109MMNSPL08"]), record)
+    assert not homoclave.conflict and homoclave.review.reason == "homoclave"
     # RFC of the person vs CURP on the list: same 10 first characters is only a hint.
     hint = wn.compare_ids(wn.IdSet.build(rfc=["CITL801109AB1"]), record)
-    assert hint.confirmed_by is None and hint.weak_rfc_curp and not hint.conflict
+    assert hint.confirmed_by is None and hint.weak_rfc_curp and not hint.conflict and hint.review is None
+    # RFC vs CURP that do not fit: to review, never ruled out (21 dic).
     other_person = wn.compare_ids(wn.IdSet.build(rfc=["CITL801110AB1"]), record)
-    assert other_person.conflict
+    assert not other_person.conflict and other_person.review.reason == "rfc_vs_curp"
     # A Mexican "Tax ID No." on the list is an RFC.
     assert wn.compare_ids(wn.IdSet.build(rfc=["DIB771110HQ1"]), wn.IdSet.build(other=[("tax_id", "DIB771110HQ1")])).confirmed_by == "rfc"
     # Foreign IDs: same type and number confirm; same type, other number rules out.
@@ -115,3 +120,20 @@ def test_company_rule_from_the_prod_dry_run():
     # A one-word company only matches exactly.
     assert m(c("Exfarma"), c("EXFARMA SA DE CV")) == "exact"
     assert m(c("Mefra Fletes"), c("MEFRAFLETES SA DE CV")) == "exact"
+
+
+def test_foreign_id_of_another_country_does_not_rule_out():
+    """Paso 5B/5-3 (27 dic 2026): with the catalog code, a cédula of another country is another document."""
+    co = wn.IdSet.build(other=[("cedula", "79876543", {"code": "CO_CC"})])
+    venezuela = wn.IdSet.build(other=[("cedula", "11111111", {"country": "Venezuela"})])
+    colombia = wn.IdSet.build(other=[("cedula", "11111111", {"country": "Colombia"})])
+    unknown = wn.IdSet.build(other=[("cedula", "11111111")])
+    assert not wn.compare_ids(co, venezuela).conflict
+    assert wn.compare_ids(co, colombia).conflict
+    assert wn.compare_ids(co, unknown).conflict, "country unknown: same as before"
+    assert not wn.compare_ids(co, wn.IdSet.build(other=[("cedula", "123", {"country": "Colombia"})])).conflict, \
+        "a number that is not a valid Colombian cédula does not rule out"
+    # Without the code (IDs saved before 27 dic) it compares as before.
+    assert wn.compare_ids(wn.IdSet.build(other=[("cedula", "79876543")]), venezuela).conflict
+    assert wn.compare_ids(co, wn.IdSet.build(other=[("cedula", "79.876.543", {"country": "Colombia"})])).confirmed_by == "cedula"
+
