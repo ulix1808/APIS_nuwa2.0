@@ -83,7 +83,8 @@
       "formato": "4 letras + AAMMDD + homoclave de 3 (13 caracteres)",
       "ejemplo": "PEGJ800101AB6",
       "codifica": "Iniciales de apellidos y nombre, fecha de nacimiento (año en dos dígitos).",
-      "homonimias": "Compara la fecha de nacimiento: si no coincide, es otra persona. Las 4 letras confirman el nombre solo como indicio."
+      "homonimias": "Compara la fecha de nacimiento: si no coincide, es otra persona. Las 4 letras confirman el nombre solo como indicio.",
+      "tipoLista": "rfc"
     },
     {
       "code": "MX_RFC_PM",
@@ -92,7 +93,8 @@
       "formato": "3 letras + AAMMDD + homoclave de 3 (12 caracteres)",
       "ejemplo": "GBI810615RI8",
       "codifica": "Iniciales de la razón social y fecha de constitución.",
-      "homonimias": "La fecha de constitución distingue empresas con nombre igual o parecido (p. ej. sociedades «espejo» creadas años después)."
+      "homonimias": "La fecha de constitución distingue empresas con nombre igual o parecido (p. ej. sociedades «espejo» creadas años después).",
+      "tipoLista": "rfc"
     },
     {
       "code": "MX_CURP",
@@ -101,7 +103,8 @@
       "formato": "18 caracteres: 4 letras + AAMMDD + sexo + entidad + 3 consonantes + diferenciador + verificador",
       "ejemplo": "PEGJ800101HDFRRN03",
       "codifica": "Iniciales, fecha de nacimiento con siglo, sexo, entidad de nacimiento y consonantes internas del nombre.",
-      "homonimias": "Es el identificador más útil de México: fecha, sexo y entidad descartan homónimos con certeza."
+      "homonimias": "Es el identificador más útil de México: fecha, sexo y entidad descartan homónimos con certeza.",
+      "tipoLista": "curp"
     },
     {
       "code": "US_SSN",
@@ -110,7 +113,8 @@
       "formato": "AAA-GG-SSSS (9 dígitos)",
       "ejemplo": "123-45-6789",
       "codifica": "Nada desde 2011 (asignación aleatoria). Antes, el área indicaba el estado de emisión.",
-      "homonimias": "Solo sirve si el sujeto ya tiene SSN conocido. Es un dato sensible: casi nunca aparece en fuentes abiertas."
+      "homonimias": "Solo sirve si el sujeto ya tiene SSN conocido. Es un dato sensible: casi nunca aparece en fuentes abiertas.",
+      "tipoLista": "ssn"
     },
     {
       "code": "US_ITIN",
@@ -119,7 +123,8 @@
       "formato": "9XX-[70-88|90-92|94-99]-XXXX",
       "ejemplo": "912-70-1234",
       "codifica": "Que la persona no tiene derecho a SSN (extranjeros con obligaciones fiscales en EE. UU.).",
-      "homonimias": "Distingue a un extranjero de un ciudadano homónimo con SSN."
+      "homonimias": "Distingue a un extranjero de un ciudadano homónimo con SSN.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "US_EIN",
@@ -128,7 +133,8 @@
       "formato": "XX-XXXXXXX (9 dígitos)",
       "ejemplo": "12-3456789",
       "codifica": "Oficina del IRS que lo asignó (prefijo).",
-      "homonimias": "Identifica a la empresa sin ambigüedad; aparece en formularios SEC, 990 de organizaciones sin fines de lucro y contratos federales."
+      "homonimias": "Identifica a la empresa sin ambigüedad; aparece en formularios SEC, 990 de organizaciones sin fines de lucro y contratos federales.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "CA_SIN",
@@ -137,7 +143,8 @@
       "formato": "9 dígitos (XXX-XXX-XXX), Luhn",
       "ejemplo": "123 456 782",
       "codifica": "Si empieza con 9: residente temporal.",
-      "homonimias": "Dato sensible, rara vez público. El 9 inicial separa residentes temporales de ciudadanos."
+      "homonimias": "Dato sensible, rara vez público. El 9 inicial separa residentes temporales de ciudadanos.",
+      "tipoLista": "national_id"
     },
     {
       "code": "CA_BN",
@@ -146,7 +153,8 @@
       "formato": "9 dígitos (+ programa, p. ej. RT0001)",
       "ejemplo": "123456782RT0001",
       "codifica": "Cuenta de programa (RT impuestos, RP nómina, RC sociedades, RM importación).",
-      "homonimias": "Distingue empresas canadienses con nombres similares; aparece en registros provinciales y federales."
+      "homonimias": "Distingue empresas canadienses con nombres similares; aparece en registros provinciales y federales.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "GT_NIT",
@@ -155,7 +163,8 @@
       "formato": "Dígitos + verificador (0-9 o K)",
       "ejemplo": "1234567-9",
       "codifica": "Desde 2023, el NIT de personas nuevas son los primeros 9 dígitos de su CUI.",
-      "homonimias": "Si el NIT tiene 9 dígitos y el sujeto tiene CUI conocido, ambos deben compartir esos dígitos."
+      "homonimias": "Si el NIT tiene 9 dígitos y el sujeto tiene CUI conocido, ambos deben compartir esos dígitos.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "GT_CUI",
@@ -164,7 +173,8 @@
       "formato": "13 dígitos: 8 + verificador + departamento (2) + municipio (2)",
       "ejemplo": "1234567890101",
       "codifica": "Departamento y municipio de nacimiento.",
-      "homonimias": "El lugar de nacimiento descarta homónimos de otros departamentos."
+      "homonimias": "El lugar de nacimiento descarta homónimos de otros departamentos.",
+      "tipoLista": "national_id"
     },
     {
       "code": "SV_DUI",
@@ -173,7 +183,8 @@
       "formato": "8 dígitos + verificador (XXXXXXXX-X)",
       "ejemplo": "12345678-4",
       "codifica": "Nada; desde 2021 también es el NIT de los salvadoreños.",
-      "homonimias": "Útil cuando aparece junto al nombre en diarios oficiales o contratos públicos."
+      "homonimias": "Útil cuando aparece junto al nombre en diarios oficiales o contratos públicos.",
+      "tipoLista": "national_id"
     },
     {
       "code": "SV_NIT",
@@ -182,7 +193,8 @@
       "formato": "MMMM-DDMMAA-CCC-V",
       "ejemplo": "0614-010180-101-0",
       "codifica": "Municipio y fecha de nacimiento o constitución.",
-      "homonimias": "La fecha codificada descarta homónimos. Ya no se emite a nacionales (usan el DUI) pero sigue en registros viejos y en empresas."
+      "homonimias": "La fecha codificada descarta homónimos. Ya no se emite a nacionales (usan el DUI) pero sigue en registros viejos y en empresas.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "HN_DNI",
@@ -191,7 +203,8 @@
       "formato": "DDMM-AAAA-NNNNN (13 dígitos)",
       "ejemplo": "0801-1985-01234",
       "codifica": "Departamento y municipio de inscripción y año de nacimiento.",
-      "homonimias": "El año y el municipio descartan homónimos."
+      "homonimias": "El año y el municipio descartan homónimos.",
+      "tipoLista": "national_id"
     },
     {
       "code": "HN_RTN",
@@ -200,7 +213,8 @@
       "formato": "14 dígitos",
       "ejemplo": "08011985012341",
       "codifica": "En personas, sus primeros 13 dígitos suelen ser el DNI.",
-      "homonimias": "Si el sujeto tiene DNI conocido, compáralo con los primeros 13 dígitos."
+      "homonimias": "Si el sujeto tiene DNI conocido, compáralo con los primeros 13 dígitos.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "NI_CEDULA",
@@ -209,7 +223,8 @@
       "formato": "MMM-DDMMAA-NNNNL",
       "ejemplo": "001-010180-0001S",
       "codifica": "Municipio de emisión y fecha de nacimiento.",
-      "homonimias": "La fecha de nacimiento descarta homónimos. También funciona como RUC de personas."
+      "homonimias": "La fecha de nacimiento descarta homónimos. También funciona como RUC de personas.",
+      "tipoLista": "cedula"
     },
     {
       "code": "NI_RUC_PJ",
@@ -218,7 +233,8 @@
       "formato": "J + 13 dígitos",
       "ejemplo": "J0310000012345",
       "codifica": "Que es persona jurídica.",
-      "homonimias": "Distingue a la empresa de una persona homónima (que usaría su cédula)."
+      "homonimias": "Distingue a la empresa de una persona homónima (que usaría su cédula).",
+      "tipoLista": "tax_id"
     },
     {
       "code": "CR_CEDULA",
@@ -227,7 +243,8 @@
       "formato": "P-TTTT-AAAA (provincia, tomo, asiento)",
       "ejemplo": "1-0234-0567",
       "codifica": "Provincia de inscripción (8: naturalizado).",
-      "homonimias": "La provincia descarta homónimos; la cédula aparece en el Registro Nacional y en La Gaceta."
+      "homonimias": "La provincia descarta homónimos; la cédula aparece en el Registro Nacional y en La Gaceta.",
+      "tipoLista": "cedula"
     },
     {
       "code": "CR_CEDULA_JURIDICA",
@@ -236,7 +253,8 @@
       "formato": "T-CCC-NNNNNN (10 dígitos)",
       "ejemplo": "3-101-123456",
       "codifica": "Tipo de persona jurídica (3-101 sociedad anónima, 3-102 SRL…).",
-      "homonimias": "Identifica a la sociedad sin ambigüedad; el tipo descarta empresas homónimas de otra forma jurídica."
+      "homonimias": "Identifica a la sociedad sin ambigüedad; el tipo descarta empresas homónimas de otra forma jurídica.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "CR_DIMEX",
@@ -245,7 +263,8 @@
       "formato": "11 o 12 dígitos que empiezan con 1",
       "ejemplo": "155812345678",
       "codifica": "Que es un extranjero residente.",
-      "homonimias": "Distingue a un residente extranjero de un costarricense homónimo."
+      "homonimias": "Distingue a un residente extranjero de un costarricense homónimo.",
+      "tipoLista": "national_id"
     },
     {
       "code": "PA_CEDULA",
@@ -254,7 +273,8 @@
       "formato": "Provincia-tomo-asiento (8-123-4567); PE, E, N para otros casos",
       "ejemplo": "8-123-4567",
       "codifica": "Provincia de nacimiento, o si es naturalizado, extranjero o panameño nacido fuera.",
-      "homonimias": "La provincia y el prefijo descartan homónimos. También es el RUC de personas."
+      "homonimias": "La provincia y el prefijo descartan homónimos. También es el RUC de personas.",
+      "tipoLista": "cedula"
     },
     {
       "code": "PA_RUC",
@@ -263,7 +283,8 @@
       "formato": "Folio o ficha-rollo-imagen, con DV aparte",
       "ejemplo": "1556789-1-2015",
       "codifica": "Datos de inscripción en el Registro Público.",
-      "homonimias": "Distingue sociedades homónimas; búscalo junto al DV en el Registro Público."
+      "homonimias": "Distingue sociedades homónimas; búscalo junto al DV en el Registro Público.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "DO_CEDULA",
@@ -272,7 +293,8 @@
       "formato": "XXX-XXXXXXX-X (11 dígitos), Luhn",
       "ejemplo": "001-1234567-3",
       "codifica": "Municipio de emisión (primeros 3 dígitos).",
-      "homonimias": "También es el RNC de personas; útil en la DGII y en compras públicas."
+      "homonimias": "También es el RNC de personas; útil en la DGII y en compras públicas.",
+      "tipoLista": "cedula"
     },
     {
       "code": "DO_RNC",
@@ -281,7 +303,8 @@
       "formato": "9 dígitos (X-XX-XXXXX-X)",
       "ejemplo": "1-01-23456-3",
       "codifica": "Que es persona jurídica.",
-      "homonimias": "Se consulta en la DGII con nombre comercial y estatus."
+      "homonimias": "Se consulta en la DGII con nombre comercial y estatus.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "CO_CC",
@@ -290,7 +313,8 @@
       "formato": "6 a 10 dígitos",
       "ejemplo": "1.020.304.050",
       "codifica": "Nada.",
-      "homonimias": "Muy útil en Colombia: la prensa y los procesos judiciales suelen publicarla junto al nombre."
+      "homonimias": "Muy útil en Colombia: la prensa y los procesos judiciales suelen publicarla junto al nombre.",
+      "tipoLista": "cedula"
     },
     {
       "code": "CO_NIT",
@@ -299,7 +323,8 @@
       "formato": "Dígitos + DV (900.123.456-7)",
       "ejemplo": "900.123.456-8",
       "codifica": "Empresas: prefijo 8 o 9. Personas: su cédula + DV.",
-      "homonimias": "En personas, el NIT sin DV es la cédula: compárala si la conoces."
+      "homonimias": "En personas, el NIT sin DV es la cédula: compárala si la conoces.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "VE_CEDULA",
@@ -308,7 +333,8 @@
       "formato": "V o E + 6 a 8 dígitos",
       "ejemplo": "V-12.345.678",
       "codifica": "Nacionalidad: V venezolano, E extranjero.",
-      "homonimias": "La letra separa venezolanos de extranjeros homónimos."
+      "homonimias": "La letra separa venezolanos de extranjeros homónimos.",
+      "tipoLista": "cedula"
     },
     {
       "code": "VE_RIF",
@@ -317,7 +343,8 @@
       "formato": "Letra + 8 dígitos + verificador (J-12345678-9)",
       "ejemplo": "J-12345678-4",
       "codifica": "Tipo de titular (V, E, J, P, G) y, en personas, la cédula.",
-      "homonimias": "La J confirma persona jurídica; en personas, el RIF contiene su cédula."
+      "homonimias": "La J confirma persona jurídica; en personas, el RIF contiene su cédula.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "EC_CEDULA",
@@ -326,7 +353,8 @@
       "formato": "10 dígitos",
       "ejemplo": "1712345675",
       "codifica": "Provincia de inscripción (dígitos 1-2).",
-      "homonimias": "La provincia descarta homónimos de otras regiones."
+      "homonimias": "La provincia descarta homónimos de otras regiones.",
+      "tipoLista": "cedula"
     },
     {
       "code": "EC_RUC",
@@ -335,7 +363,8 @@
       "formato": "13 dígitos",
       "ejemplo": "1791234561001",
       "codifica": "Provincia y tipo (tercer dígito: <6 persona, 6 pública, 9 sociedad); en personas contiene la cédula.",
-      "homonimias": "El tercer dígito separa personas de empresas; en personas, compara la cédula contenida."
+      "homonimias": "El tercer dígito separa personas de empresas; en personas, compara la cédula contenida.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "PE_DNI",
@@ -344,7 +373,8 @@
       "formato": "8 dígitos (+ carácter de verificación)",
       "ejemplo": "12345678",
       "codifica": "Nada.",
-      "homonimias": "Aparece en resoluciones y en el RUC de personas con negocio (10 + DNI)."
+      "homonimias": "Aparece en resoluciones y en el RUC de personas con negocio (10 + DNI).",
+      "tipoLista": "national_id"
     },
     {
       "code": "PE_RUC",
@@ -353,7 +383,8 @@
       "formato": "11 dígitos: 10 persona, 20 empresa, 15/17 otros",
       "ejemplo": "20123456786",
       "codifica": "Tipo de contribuyente; en personas (10) contiene el DNI.",
-      "homonimias": "En personas, compara el DNI contenido. Se consulta gratis en SUNAT."
+      "homonimias": "En personas, compara el DNI contenido. Se consulta gratis en SUNAT.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "BO_CI",
@@ -362,7 +393,8 @@
       "formato": "Número + extensión del departamento (1234567 LP)",
       "ejemplo": "1234567 LP",
       "codifica": "Departamento de expedición.",
-      "homonimias": "La extensión descarta homónimos de otros departamentos."
+      "homonimias": "La extensión descarta homónimos de otros departamentos.",
+      "tipoLista": "cedula"
     },
     {
       "code": "BO_NIT",
@@ -371,7 +403,8 @@
       "formato": "7 a 12 dígitos",
       "ejemplo": "1020304050",
       "codifica": "Nada.",
-      "homonimias": "Solo como dato de cruce con facturación o registros de comercio."
+      "homonimias": "Solo como dato de cruce con facturación o registros de comercio.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "CL_RUT",
@@ -380,7 +413,8 @@
       "formato": "12.345.678-K",
       "ejemplo": "12.345.678-5",
       "codifica": "Heurística: RUT ≥ 50 millones suele ser empresa.",
-      "homonimias": "Se publica mucho (Diario Oficial, Mercado Público, poder judicial). Identifica sin ambigüedad."
+      "homonimias": "Se publica mucho (Diario Oficial, Mercado Público, poder judicial). Identifica sin ambigüedad.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "AR_DNI",
@@ -389,7 +423,8 @@
       "formato": "7 u 8 dígitos",
       "ejemplo": "12.345.678",
       "codifica": "Nada.",
-      "homonimias": "Contenido en el CUIT/CUIL de personas; compáralo."
+      "homonimias": "Contenido en el CUIT/CUIL de personas; compáralo.",
+      "tipoLista": "national_id"
     },
     {
       "code": "AR_CUIT",
@@ -398,7 +433,8 @@
       "formato": "XX-XXXXXXXX-X (11 dígitos)",
       "ejemplo": "30-12345678-1",
       "codifica": "Tipo y sexo (20 masculino, 27 femenino, 30 empresa) y el DNI en personas.",
-      "homonimias": "Sexo y DNI contenido descartan homónimos con certeza. Figura en el Boletín Oficial."
+      "homonimias": "Sexo y DNI contenido descartan homónimos con certeza. Figura en el Boletín Oficial.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "UY_CI",
@@ -407,7 +443,8 @@
       "formato": "1.234.567-2",
       "ejemplo": "1.234.567-2",
       "codifica": "Nada.",
-      "homonimias": "Aparece en resoluciones y licitaciones del Estado."
+      "homonimias": "Aparece en resoluciones y licitaciones del Estado.",
+      "tipoLista": "cedula"
     },
     {
       "code": "UY_RUT",
@@ -416,7 +453,8 @@
       "formato": "12 dígitos",
       "ejemplo": "212345670015",
       "codifica": "Nada relevante (los dígitos 9-11 son siempre 001).",
-      "homonimias": "Identifica a la empresa; se consulta en la DGI."
+      "homonimias": "Identifica a la empresa; se consulta en la DGI.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "PY_CI",
@@ -425,7 +463,8 @@
       "formato": "5 a 8 dígitos",
       "ejemplo": "1.234.567",
       "codifica": "Nada.",
-      "homonimias": "Contenida en el RUC de personas."
+      "homonimias": "Contenida en el RUC de personas.",
+      "tipoLista": "cedula"
     },
     {
       "code": "PY_RUC",
@@ -434,7 +473,8 @@
       "formato": "Número-DV (80012345-6)",
       "ejemplo": "80012345-0",
       "codifica": "Prefijo 80: persona jurídica; personas: cédula + DV.",
-      "homonimias": "En personas, compara la cédula contenida."
+      "homonimias": "En personas, compara la cédula contenida.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "BR_CPF",
@@ -443,7 +483,8 @@
       "formato": "123.456.789-09",
       "ejemplo": "123.456.789-09",
       "codifica": "Región fiscal de emisión (noveno dígito).",
-      "homonimias": "La región descarta homónimos de otros estados. Se publica en el Diário Oficial y en procesos."
+      "homonimias": "La región descarta homónimos de otros estados. Se publica en el Diário Oficial y en procesos.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "BR_CNPJ",
@@ -452,7 +493,8 @@
       "formato": "12.345.678/0001-95 (alfanumérico desde julio de 2026)",
       "ejemplo": "12.ABC.345/0001-88",
       "codifica": "Raíz de la empresa y número de establecimiento (0001 matriz).",
-      "homonimias": "La raíz agrupa matriz y filiales; se consulta gratis en la Receita."
+      "homonimias": "La raíz agrupa matriz y filiales; se consulta gratis en la Receita.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "ES_DNI",
@@ -461,7 +503,8 @@
       "formato": "8 dígitos + letra",
       "ejemplo": "12345678Z",
       "codifica": "Nada.",
-      "homonimias": "El BOE y los boletines publican el DNI parcialmente enmascarado (***4567**): compara los dígitos visibles."
+      "homonimias": "El BOE y los boletines publican el DNI parcialmente enmascarado (***4567**): compara los dígitos visibles.",
+      "tipoLista": "national_id"
     },
     {
       "code": "ES_NIE",
@@ -470,7 +513,8 @@
       "formato": "X/Y/Z + 7 dígitos + letra",
       "ejemplo": "X1234567L",
       "codifica": "Que es extranjero.",
-      "homonimias": "Distingue extranjeros de españoles homónimos."
+      "homonimias": "Distingue extranjeros de españoles homónimos.",
+      "tipoLista": "national_id"
     },
     {
       "code": "ES_CIF",
@@ -479,7 +523,8 @@
       "formato": "Letra + 7 dígitos + control",
       "ejemplo": "B12345674",
       "codifica": "Forma jurídica (A sociedad anónima, B SL…) y provincia de origen.",
-      "homonimias": "La forma jurídica descarta homónimas. Aparece en el BORME."
+      "homonimias": "La forma jurídica descarta homónimas. Aparece en el BORME.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "GB_COMPANY",
@@ -488,7 +533,8 @@
       "formato": "8 caracteres (01234567, SC123456)",
       "ejemplo": "01234567",
       "codifica": "Jurisdicción y tipo (SC Escocia, NI Irlanda del Norte, OC LLP…).",
-      "homonimias": "Se consulta gratis en Companies House con directores y accionistas con control."
+      "homonimias": "Se consulta gratis en Companies House con directores y accionistas con control.",
+      "tipoLista": "other"
     },
     {
       "code": "GB_UTR",
@@ -497,7 +543,8 @@
       "formato": "10 dígitos",
       "ejemplo": "1123456789",
       "codifica": "Nada.",
-      "homonimias": "Rara vez público."
+      "homonimias": "Rara vez público.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "GB_NINO",
@@ -506,7 +553,8 @@
       "formato": "AB 12 34 56 C",
       "ejemplo": "AB 12 34 56 C",
       "codifica": "Nada.",
-      "homonimias": "Dato sensible; rara vez público."
+      "homonimias": "Dato sensible; rara vez público.",
+      "tipoLista": "national_id"
     },
     {
       "code": "DE_IDNR",
@@ -515,7 +563,8 @@
       "formato": "11 dígitos",
       "ejemplo": "12345678911",
       "codifica": "Nada.",
-      "homonimias": "Dato sensible; rara vez público."
+      "homonimias": "Dato sensible; rara vez público.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "DE_USTIDNR",
@@ -524,7 +573,8 @@
       "formato": "DE + 9 dígitos",
       "ejemplo": "DE123456788",
       "codifica": "Nada.",
-      "homonimias": "Se verifica en VIES (Comisión Europea). Aparece en el aviso legal (Impressum) de cada sitio web alemán."
+      "homonimias": "Se verifica en VIES (Comisión Europea). Aparece en el aviso legal (Impressum) de cada sitio web alemán.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "DE_HANDELSREGISTER",
@@ -533,7 +583,8 @@
       "formato": "HRB 12345 + juzgado",
       "ejemplo": "HRB 12345",
       "codifica": "Tipo de sociedad (HRA personas, HRB capital, VR asociaciones…).",
-      "homonimias": "Solo es único junto con el juzgado: «HRB 12345, Amtsgericht München»."
+      "homonimias": "Solo es único junto con el juzgado: «HRB 12345, Amtsgericht München».",
+      "tipoLista": "other"
     },
     {
       "code": "FR_SIREN",
@@ -542,7 +593,8 @@
       "formato": "9 dígitos, Luhn",
       "ejemplo": "123456782",
       "codifica": "Nada.",
-      "homonimias": "Se consulta gratis (annuaire-entreprises.data.gouv.fr) con dirigentes y beneficiarios."
+      "homonimias": "Se consulta gratis (annuaire-entreprises.data.gouv.fr) con dirigentes y beneficiarios.",
+      "tipoLista": "other"
     },
     {
       "code": "FR_SIRET",
@@ -551,7 +603,8 @@
       "formato": "SIREN + 5 dígitos de establecimiento",
       "ejemplo": "12345678200010",
       "codifica": "El SIREN de la empresa.",
-      "homonimias": "Compara el SIREN contenido."
+      "homonimias": "Compara el SIREN contenido.",
+      "tipoLista": "other"
     },
     {
       "code": "FR_TVA",
@@ -560,7 +613,8 @@
       "formato": "FR + 2 de clave + SIREN",
       "ejemplo": "FR11123456782",
       "codifica": "El SIREN de la empresa.",
-      "homonimias": "Compara el SIREN contenido; verificable en VIES."
+      "homonimias": "Compara el SIREN contenido; verificable en VIES.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "FR_NIR",
@@ -569,7 +623,8 @@
       "formato": "15 caracteres: sexo, AA, MM, departamento, comuna, orden, clave",
       "ejemplo": "180017512345660",
       "codifica": "Sexo, año y mes de nacimiento, departamento de nacimiento.",
-      "homonimias": "Sexo y año/mes descartan homónimos; dato sensible."
+      "homonimias": "Sexo y año/mes descartan homónimos; dato sensible.",
+      "tipoLista": "national_id"
     },
     {
       "code": "CN_RIC",
@@ -578,7 +633,8 @@
       "formato": "18 caracteres: región (6) + AAAAMMDD + secuencia (3) + verificador",
       "ejemplo": "110105198001011238",
       "codifica": "Región de registro, fecha de nacimiento completa y sexo (penúltimo dígito impar = hombre).",
-      "homonimias": "Con fecha y sexo, descarta homónimos con certeza (los nombres chinos se repiten mucho)."
+      "homonimias": "Con fecha y sexo, descarta homónimos con certeza (los nombres chinos se repiten mucho).",
+      "tipoLista": "national_id"
     },
     {
       "code": "CN_USCC",
@@ -587,7 +643,8 @@
       "formato": "18 caracteres alfanuméricos",
       "ejemplo": "91110000MA0012345C",
       "codifica": "Tipo de registro (9 empresa), región y código de organización.",
-      "homonimias": "Identifica a la empresa en el sistema nacional de crédito (gsxt.gov.cn)."
+      "homonimias": "Identifica a la empresa en el sistema nacional de crédito (gsxt.gov.cn).",
+      "tipoLista": "uscc"
     },
     {
       "code": "IN_PAN",
@@ -596,7 +653,8 @@
       "formato": "5 letras + 4 dígitos + letra (ABCPK1234F)",
       "ejemplo": "ABCPK1234F",
       "codifica": "Tipo de titular (4.ª letra: P persona, C sociedad…) e inicial del apellido o de la entidad (5.ª letra).",
-      "homonimias": "La 5.ª letra debe ser la inicial del apellido: descarta homónimos con otro apellido."
+      "homonimias": "La 5.ª letra debe ser la inicial del apellido: descarta homónimos con otro apellido.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "IN_GSTIN",
@@ -605,7 +663,8 @@
       "formato": "15 caracteres: estado + PAN + entidad + Z + verificador",
       "ejemplo": "27ABCPK1234F1Z5",
       "codifica": "Estado de registro y el PAN del titular.",
-      "homonimias": "Compara el PAN contenido."
+      "homonimias": "Compara el PAN contenido.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "IN_AADHAAR",
@@ -614,7 +673,8 @@
       "formato": "12 dígitos, Verhoeff",
       "ejemplo": "2345 6789 0124",
       "codifica": "Nada.",
-      "homonimias": "Dato sensible; no debe pedirse ni almacenarse sin base legal."
+      "homonimias": "Dato sensible; no debe pedirse ni almacenarse sin base legal.",
+      "tipoLista": "national_id"
     },
     {
       "code": "JP_CN",
@@ -623,7 +683,8 @@
       "formato": "13 dígitos (el primero es el verificador)",
       "ejemplo": "7123456789012",
       "codifica": "Nada.",
-      "homonimias": "Se consulta gratis con nombre y domicilio en houjin-bangou.nta.go.jp."
+      "homonimias": "Se consulta gratis con nombre y domicilio en houjin-bangou.nta.go.jp.",
+      "tipoLista": "other"
     },
     {
       "code": "KR_BRN",
@@ -632,7 +693,8 @@
       "formato": "XXX-XX-XXXXX",
       "ejemplo": "123-81-12341",
       "codifica": "Oficina fiscal y tipo (81-88 sociedades, 01-79 personas).",
-      "homonimias": "El tipo separa sociedades de negocios personales."
+      "homonimias": "El tipo separa sociedades de negocios personales.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "KR_RRN",
@@ -641,7 +703,8 @@
       "formato": "AAMMDD-SXXXXXX",
       "ejemplo": "800101-1234560",
       "codifica": "Fecha de nacimiento, siglo, sexo y si es extranjero.",
-      "homonimias": "Fecha y sexo descartan homónimos; dato sensible."
+      "homonimias": "Fecha y sexo descartan homónimos; dato sensible.",
+      "tipoLista": "national_id"
     },
     {
       "code": "AU_ABN",
@@ -650,7 +713,8 @@
       "formato": "11 dígitos",
       "ejemplo": "18123456789",
       "codifica": "En sociedades, los últimos 9 dígitos suelen ser el ACN.",
-      "homonimias": "Se consulta gratis en abr.business.gov.au."
+      "homonimias": "Se consulta gratis en abr.business.gov.au.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "AU_ACN",
@@ -659,7 +723,8 @@
       "formato": "9 dígitos",
       "ejemplo": "123456780",
       "codifica": "Nada.",
-      "homonimias": "Identifica a la sociedad en ASIC (directores y accionistas, de pago)."
+      "homonimias": "Identifica a la sociedad en ASIC (directores y accionistas, de pago).",
+      "tipoLista": "other"
     },
     {
       "code": "AU_TFN",
@@ -668,7 +733,8 @@
       "formato": "8 o 9 dígitos",
       "ejemplo": "123456782",
       "codifica": "Nada.",
-      "homonimias": "Dato confidencial; rara vez público."
+      "homonimias": "Dato confidencial; rara vez público.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "NZ_IRD",
@@ -677,7 +743,8 @@
       "formato": "8 o 9 dígitos",
       "ejemplo": "49091850",
       "codifica": "Nada.",
-      "homonimias": "Suele coincidir con el número GST de la empresa."
+      "homonimias": "Suele coincidir con el número GST de la empresa.",
+      "tipoLista": "tax_id"
     },
     {
       "code": "NZ_NZBN",
@@ -686,7 +753,8 @@
       "formato": "13 dígitos que empiezan con 94",
       "ejemplo": "9429000123457",
       "codifica": "Nada.",
-      "homonimias": "Se consulta gratis en nzbn.govt.nz y en el Companies Office."
+      "homonimias": "Se consulta gratis en nzbn.govt.nz y en el Companies Office.",
+      "tipoLista": "other"
     },
     {
       "code": "LEI",
@@ -695,7 +763,8 @@
       "formato": "20 caracteres alfanuméricos (ISO 17442)",
       "ejemplo": "529900ABCDEF12345697",
       "codifica": "Emisor local (prefijo de 4).",
-      "homonimias": "Identificador global de entidades financieras y emisoras; GLEIF muestra matriz y filiales. Muy presente en OpenSanctions."
+      "homonimias": "Identificador global de entidades financieras y emisoras; GLEIF muestra matriz y filiales. Muy presente en OpenSanctions.",
+      "tipoLista": "other"
     },
     {
       "code": "MRZ_TD3",
@@ -704,7 +773,8 @@
       "formato": "2 líneas de 44 caracteres",
       "ejemplo": "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\nL898902C36UTO7408122F1204159ZE184226B<<<<<10",
       "codifica": "Nombre, número de pasaporte, nacionalidad, fecha de nacimiento, sexo y vencimiento.",
-      "homonimias": "Nacionalidad, fecha y sexo descartan homónimos; aparece en copias de pasaporte de expedientes KYC."
+      "homonimias": "Nacionalidad, fecha y sexo descartan homónimos; aparece en copias de pasaporte de expedientes KYC.",
+      "tipoLista": "other"
     },
     {
       "code": "MRZ_TD1",
@@ -713,7 +783,8 @@
       "formato": "3 líneas de 30 caracteres",
       "ejemplo": "I<UTOD231458907<<<<<<<<<<<<<<<\n7408122F1204159UTO<<<<<<<<<<<6\nERIKSSON<<ANNA<MARIA<<<<<<<<<<",
       "codifica": "Nombre, número de documento, nacionalidad, fecha de nacimiento, sexo y vencimiento.",
-      "homonimias": "Igual que el pasaporte; la credencial del INE (México) trae este formato al reverso."
+      "homonimias": "Igual que el pasaporte; la credencial del INE (México) trae este formato al reverso.",
+      "tipoLista": "other"
     }
   ]
 }

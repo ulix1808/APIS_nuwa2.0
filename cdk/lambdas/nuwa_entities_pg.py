@@ -9,6 +9,7 @@ from typing import Any
 import psycopg.errors
 from psycopg.types.json import Json
 
+from entity_id_checks import OTHER_ID_TYPES, identifier_warnings, list_type_for_code, other_id_code
 from entity_helpers import (
     build_display_name,
     classify_id_number,
@@ -196,26 +197,31 @@ def entities_match_pg(body: dict[str, Any]) -> dict[str, Any]:
     return {"matches": matches, "hasStrongMatch": has_strong_match(matches)}
 
 
-OTHER_ID_TYPES = ("cedula", "passport", "national_id", "tax_id", "other")
 MAX_OTHER_IDS = 5
 
 
 def normalize_other_ids(raw: Any) -> list[dict[str, str]]:
-    """'Otro identificador' (foreign IDs for the early-warning match): [{type, value}], value upper alnum."""
+    """'Otro identificador' (foreign IDs for the early-warning match): [{type, value, code?}], value upper alnum.
+
+    code: identificador del catálogo de nuwa-ids (p. ej. CO_NIT); si viene, el type sale del catálogo."""
     if not isinstance(raw, list):
         return []
     out: list[dict[str, str]] = []
     for item in raw:
         if not isinstance(item, dict):
             continue
-        id_type = str(item.get("type") or "other").strip().lower()
+        code = other_id_code(item.get("code"))
+        id_type = list_type_for_code(code) if code else str(item.get("type") or "other").strip().lower()
         if id_type not in OTHER_ID_TYPES:
             id_type = "other"
         value = normalize_identifier(str(item.get("value") or ""))
         value = "".join(c for c in (value or "").upper() if c.isalnum())
         if len(value) < 4 or any(o["type"] == id_type and o["value"] == value for o in out):
             continue
-        out.append({"type": id_type, "value": value[:40]})
+        entry = {"type": id_type, "value": value[:40]}
+        if code:
+            entry["code"] = code
+        out.append(entry)
         if len(out) >= MAX_OTHER_IDS:
             break
     return out
@@ -328,6 +334,7 @@ def entities_create_pg(body: dict[str, Any]) -> dict[str, Any]:
         raise SupabaseRestError(500, "No se pudo crear la entidad")
     api = _entity_api(dict(row), report_count=0)
     return {
+        "identifierWarnings": identifier_warnings(fields),
         "entityId": api["entityId"],
         "name": api["name"],
         "partyType": api["partyType"],
@@ -565,7 +572,7 @@ def entities_update_pg(body: dict[str, Any]) -> dict[str, Any]:
     with _conn() as conn:
         updated = conn.execute(sql, vals).fetchone()
         conn.commit()
-    return _entity_api(dict(updated))
+    return {**_entity_api(dict(updated)), "identifierWarnings": identifier_warnings(fields)}
 
 
 def entities_delete_pg(body: dict[str, Any]) -> dict[str, Any]:
