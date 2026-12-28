@@ -95,6 +95,8 @@ def match_to_api(m: wi.Match) -> dict[str, Any]:
         "nameLevel": m.name_level,
         "severity": m.severity,
         **m.record.info,
+        # Contexto del identificador (regla RFC/CURP del 21 dic): igual que en las alertas; no decide (28 dic 2026).
+        **({"identifierNote": m.note} if m.note else {}),
     }
 
 

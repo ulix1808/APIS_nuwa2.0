@@ -57,3 +57,10 @@
 - `test_watchlist_*` actualizados donde cambia la decisión, cada uno con su caso.
 - Suite completa de la API.
 - En dev: corrida del match de dev (solo cliente QA) y revisión de las alertas nuevas que cree.
+
+## Ajuste del 28 dic 2026: la búsqueda devuelve la nota
+
+- En prod (SOL325), `POST /v1/watchlist/search` decidía bien (Medio «por revisar» o Alto), pero no devolvía `identifierNote`, porque `match_to_api` no lo incluía. Las alertas sí la llevan.
+- Cambio: `match_to_api` agrega `identifierNote` solo cuando hay nota. Las respuestas sin nota quedan iguales. El BFF no usa esta ruta (solo `/status`).
+- Prueba: `tests/test_watchlist_api_search.py`, con el caso (a) de SOL325.
+- Despliegue: `NuwaWatchlistStack-dev`, luego `-prod`, con el mismo contexto y `cdk diff` limpio (solo código). Rollback: `2193bca`.
